@@ -58,7 +58,7 @@
 }
 .dog-scene .dog-tail {
   transform-box: view-box;
-  transform-origin: 386px 184px;
+  transform-origin: 385px 181px;
 }
 .dog-scene .dog-item {
   transform-box: view-box;
@@ -97,16 +97,16 @@
   60% { transform: rotate(-2.6deg); }
 }
 @keyframes dog-wag {
-  from { transform: rotate(-8deg); }
-  to { transform: rotate(8deg); }
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
 }
 @keyframes dog-wag-fast {
-  from { transform: rotate(-14deg); }
-  to { transform: rotate(14deg); }
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(10deg); }
 }
 @keyframes dog-droop {
   from { transform: rotate(0deg); }
-  to { transform: rotate(26deg); }
+  to { transform: rotate(12deg); }
 }
 @keyframes dog-hop {
   0%, 100% { transform: translateY(0); }
