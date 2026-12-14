@@ -368,7 +368,7 @@
     "title": "CENNI TARTUFICOLTURA (Regione Toscana)",
     "questions": {
       "1": {
-        "text": "DOVE SI Può REALIZZARE UNA TARTUFAIA COLTIVATA?",
+        "text": "Dove si può realizzare una tartufaia coltivata?",
         "options": {
           "a": "In un bosco",
           "b": "Su un terreno nudo",
@@ -386,7 +386,7 @@
         "correctAnswer": "a"
       },
       "3": {
-        "text": "LE PIANTINE UTILIZZATE PER LE TARTUFAIE COLTIVATE devono essere",
+        "text": "Le piantine utilizzate per le tartufaie coltivate devono essere",
         "options": {
           "a": "Certificate come micorrizate e avere un attestato dal Servizio Fitosanitario Regionale",
           "b": "Non è necessaria la certificazione basta la fattura del vivaista",
@@ -395,7 +395,7 @@
         "correctAnswer": "a"
       },
       "4": {
-        "text": "LA DENSITA' DI IMPIANTO DI UNA TARTUFAIA COLTIVATA DEVE ESSERE:",
+        "text": "La densità di impianto di una tartufaia coltivata deve essere:",
         "options": {
           "a": "Di 200 piante/ha",
           "b": "Variabile a seconda del progetto d'impianto, ma non inferiore a 200 piante per ettaro",
@@ -404,7 +404,7 @@
         "correctAnswer": "b"
       },
       "5": {
-        "text": "L'IDONEITÀ DI UN LUOGO ALL'IMPIANTO DI UNA TARTUFAIA COLTIVATA DIPENDE:",
+        "text": "L'idoneità di un luogo all'impianto di una tartufaia coltivata dipende:",
         "options": {
           "a": "dall'appartenenza del Comune ad un'area geografica di provenienza del prodotto",
           "b": "soltanto dalle analisi del suolo",
@@ -413,7 +413,7 @@
         "correctAnswer": "c"
       },
       "6": {
-        "text": "QUALI PIANTE FORESTALI SI IMPIEGANO NELLA COSTITUZIONE DI TARTUFAIE COLTIVATE:",
+        "text": "Quali piante forestali si impiegano nella costituzione di tartufaie coltivate:",
         "options": {
           "a": "tutte le Conifere",
           "b": "prevalentemente le specie quercine",
@@ -422,7 +422,7 @@
         "correctAnswer": "c"
       },
       "7": {
-        "text": "PER LA PRODUZIONE DI TUBER AESTIVUM (scorzone) in tartufaia coltivata QUALI SPECIE SIMBIONTI SONO LE Più UTILIZZATE",
+        "text": "Per la produzione di Tuber aestivum (scorzone) in tartufaia coltivata quali specie simbionti sono le più utilizzate?",
         "options": {
           "a": "Pioppo nero e Carpino bianco",
           "b": "Roverella e Leccio",
@@ -494,7 +494,7 @@
         "correctAnswer": "c"
       },
       "15": {
-        "text": "LE TARTUFAIE CONTROLLATE SONO:",
+        "text": "Le tartufaie controllate sono:",
         "options": {
           "a": "Tartufaie naturali gestite con un piano di interventi per mantenere o migliorare la produzione",
           "b": "Tartufaie naturali di bianco pregiato tabellate",
@@ -503,7 +503,7 @@
         "correctAnswer": "a" 
       },
       "16": {
-        "text": "LE PIANTE COMARI SONO:",
+        "text": "Le piante comari sono:",
         "options": {
           "a": "Piante che si micorrizano successivamente alle piante simbionti",
           "b": "Piante solitamente arbustive che producono tartufi",
