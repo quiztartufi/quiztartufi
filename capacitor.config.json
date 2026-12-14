@@ -1,5 +1,8 @@
 {
   "appId": "it.quiztartufitoscana.app",
   "appName": "Quiz Tartufi Toscana",
-  "webDir": "dist"
+  "webDir": "dist",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "auto"
+  }
 }

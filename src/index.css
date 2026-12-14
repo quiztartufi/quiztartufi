@@ -1,74 +1,135 @@
 @import "tailwindcss";
 
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+
+  --color-ground: #F6F5F1;
+  --color-ink: #231F1A;
+  --color-ink-2: #3D372F;
+  --color-muted: #5C554C;
+  --color-line: #E4E0D8;
+  --color-line-2: #D6D1C7;
+  --color-forest: #2E5E3A;
+  --color-forest-dark: #1F4228;
+  --color-forest-soft: #EEF5EF;
+  --color-forest-tint: #E3EEE4;
+  --color-truffle: #6B4423;
+  --color-truffle-soft: #F1E8DC;
+  --color-bad: #9B1F18;
+  --color-bad-dark: #5E1410;
+  --color-bad-soft: #FBEDEB;
+  --color-warn: #6E4A00;
+  --color-warn-soft: #FFF3DA;
 }
 
-body {
-  margin: 0;
-  padding: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  width: 100%;
-}
-
-#root {
-  width: 100%;
-  min-height: 100vh;
-}
-
-/* Resto degli stili rimane uguale */
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
+/* Regole di base nel livello "base": così le classi di Tailwind hanno sempre la precedenza
+   (il vecchio CSS del template stava fuori dai livelli e annullava colori e forme dei pulsanti) */
+@layer base {
   :root {
-    color: #213547;
-    background-color: #ffffff;
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
   }
-  a:hover {
-    color: #747bff;
+
+  body {
+    min-width: 320px;
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
   }
-  button {
-    background-color: #f9f9f9;
+
+  :focus-visible {
+    outline: 3px solid var(--color-forest);
+    outline-offset: 2px;
   }
+}
+
+/* Il cane dell'icona che cerca: trova un tartufo o una pigna */
+.dog-scene .dog-sniff {
+  transform-box: view-box;
+  transform-origin: 400px 426px;
+  animation: dog-sniff 0.9s ease-in-out both;
+}
+.dog-scene .dog-hop {
+  transform-box: view-box;
+  transform-origin: 250px 426px;
+}
+.dog-scene .dog-tail {
+  transform-box: view-box;
+  transform-origin: 385px 181px;
+}
+.dog-scene .dog-item {
+  transform-box: view-box;
+  animation: dog-item-pop 0.6s cubic-bezier(.2, 1.5, .4, 1) 0.8s both;
+}
+.dog-scene .dog-hole {
+  transform-box: view-box;
+  transform-origin: -4px 428px;
+  animation: dog-hole 0.3s ease-out 0.65s both;
+}
+.dog-scene .dog-dirt circle {
+  transform-box: view-box;
+  animation: dog-dirt 0.7s ease-out 0.72s both;
+}
+.dog-scene.is-truffle .dog-tail {
+  animation: dog-wag 0.32s ease-in-out infinite alternate, dog-wag-fast 0.18s ease-in-out 1.1s infinite alternate;
+}
+.dog-scene.is-truffle .dog-hop {
+  animation: dog-hop 0.45s ease-in-out 1.3s 2;
+}
+.dog-scene.is-truffle .dog-sparkles path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dog-spark 1.4s ease-in-out 1.3s infinite both;
+}
+.dog-scene.is-truffle .dog-sparkles path:nth-child(2) { animation-delay: 1.55s; }
+.dog-scene.is-truffle .dog-sparkles path:nth-child(3) { animation-delay: 1.8s; }
+.dog-scene.is-cone .dog-tail {
+  animation: dog-wag 0.32s ease-in-out 3 alternate, dog-droop 0.7s ease-out 1.15s both;
+}
+
+@keyframes dog-sniff {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2.6deg); }
+  40% { transform: rotate(-0.8deg); }
+  60% { transform: rotate(-2.6deg); }
+}
+@keyframes dog-wag {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+@keyframes dog-wag-fast {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(10deg); }
+}
+@keyframes dog-droop {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(12deg); }
+}
+@keyframes dog-hop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes dog-item-pop {
+  from { transform: translateY(96px); }
+  to { transform: translateY(0); }
+}
+@keyframes dog-hole {
+  from { transform: scale(0.2); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes dog-dirt {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+}
+@keyframes dog-spark {
+  0%, 100% { transform: scale(0); }
+  35%, 65% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dog-scene *, .dog-scene { animation: none !important; }
+  .dog-scene .dog-dirt { display: none; }
 }
