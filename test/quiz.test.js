@@ -1,42 +1,30 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { countRight, formatTime, pickExam, pickPractice, score, search } from '../src/lib/quiz.js';
+import { countRight, formatTime, pickExam, pickPractice, readSections, score, search } from '../src/lib/quiz.js';
 import { isGoodPractice, shouldAskForReview } from '../src/lib/review.js';
 import { SOURCES } from '../src/data/sources.js';
 
-const data = JSON.parse(readFileSync(new URL('../src/data/questions.json', import.meta.url)));
-const all = data.sections.flatMap((s) => s.questions);
-const byN = (n) => all.find((q) => q.n === n);
+const data = JSON.parse(readFileSync(new URL('../src/data/quizData.json', import.meta.url)));
+const sections = readSections(data);
+const all = sections.flatMap((s) => s.questions);
 
-test('le domande sono le 318 del decreto 12918/2025, divise come nell’Allegato A', () => {
-  assert.deepEqual(all.map((q) => q.n), Array.from({ length: 318 }, (_, i) => i + 1));
-  assert.deepEqual(data.sections.map((s) => [s.code, s.questions.length]), [
-    ['A', 38], ['B', 36], ['C', 86], ['D', 38], ['E', 40], ['F1', 40], ['F2', 40],
+test('ci sono tutte le 321 domande, divise per argomento', () => {
+  assert.deepEqual(sections.map((s) => [s.code, s.questions.length]), [
+    ['A', 40], ['B', 36], ['C', 87], ['D', 38], ['E', 40], ['F', 40], ['SELV', 40],
   ]);
+  assert.equal(new Set(all.map((q) => q.n)).size, 321);
 });
 
-test('ogni domanda ha tre risposte diverse e una sola giusta', () => {
+test('testi, ordine delle risposte e risposta giusta sono quelli di quizData.json', () => {
   for (const q of all) {
-    assert.equal(q.options.length, 3, `domanda ${q.n}`);
-    assert.equal(new Set(q.options).size, 3, `domanda ${q.n}`);
-    assert.ok([0, 1, 2].includes(q.correct), `domanda ${q.n}`);
-    for (const t of [q.text, ...q.options]) assert.ok(t && t === t.trim() && !/\s\s/.test(t), `domanda ${q.n}: ${t}`);
+    const [code, number] = q.n.split('-');
+    const source = data[code].questions[number];
+    assert.equal(q.text, source.text.trim(), q.n);
+    assert.deepEqual(q.options, Object.values(source.options).map((o) => o.trim()), q.n);
+    assert.equal(q.options[q.correct], source.options[source.correctAnswer].trim(), q.n);
+    assert.equal(new Set(q.options).size, 3, q.n);
   }
-});
-
-test('risposte dell’Allegato C a campione, comprese quelle corrette in questa versione', () => {
-  assert.equal(byN(1).correct, 2);
-  assert.equal(byN(128).correct, 0);
-  assert.equal(byN(247).options[byN(247).correct], 'Si');
-  assert.equal(byN(318).correct, 2);
-});
-
-test('domanda 36: marzuolo e bianchetto sono lo stesso tartufo (nel decreto c’è scritto per errore bianco pregiato)', () => {
-  const q = byN(36);
-  assert.match(q.text, /bianchetto \(Tuber albidum Pico\)/);
-  assert.match(q.options[q.correct], /stesso tartufo/);
-  assert.equal(q.options.filter((o) => /stesso tartufo/.test(o)).length, 1);
 });
 
 test('la prova ha 30 domande diverse e si passa con 26 giuste', () => {
@@ -65,7 +53,7 @@ test('l’allenamento propone prima le domande nuove, poi quelle sbagliate', () 
 
 test('ricerca e tempo', () => {
   assert.ok(search(all, 'SCORZONE').length > 3);
-  assert.ok(search(all, "l'uncinato").length > 0);
+  assert.ok(search(all, 'l’uso').length > 0);
   assert.equal(search(all, 'x').length, 0);
   assert.equal(formatTime(1800), '30:00');
   assert.equal(formatTime(65), '1:05');

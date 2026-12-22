@@ -42,7 +42,7 @@ function ExamBlock({ exam, lastExam }) {
 export default function Home() {
   const nav = useNav();
   const { results, exam, lastExam } = useStore();
-  const wrong = getQuestions(Object.keys(results).filter((n) => !results[n]).map(Number));
+  const wrong = getQuestions(Object.keys(results).filter((n) => !results[n]));
 
   return (
     <div className="screen">

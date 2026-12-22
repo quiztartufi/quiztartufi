@@ -125,7 +125,6 @@ export function QuestionReview({ question, chosen }) {
     <article className="review">
       <h3>{question.text}</h3>
       <Options question={question} chosen={chosen} reveal />
-      {question.note && <p className="question-note">{question.note}</p>}
     </article>
   );
 }

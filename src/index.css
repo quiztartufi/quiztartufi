@@ -418,10 +418,6 @@ a {
 .option.is-other .option-mark {
   border-color: var(--line);
 }
-.question-note {
-  margin-top: 16px;
-  font-size: 1.125rem;
-}
 .review {
   padding-block: 28px;
   border-bottom: 1px solid var(--line);

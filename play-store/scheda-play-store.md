@@ -41,7 +41,7 @@ COSA PUOI FARE
 Scritte grandi, pochi pulsanti, nessuna registrazione e nessuna pubblicità. Le tue risposte restano sul telefono.
 
 FONTI UFFICIALI DELLE INFORMAZIONI
-Le 318 domande con le risposte sono quelle dell'elenco pubblicato dalla Regione Toscana (Decreto n. 12918 del 13 giugno 2025):
+Le domande si basano sull'elenco pubblicato dalla Regione Toscana (Decreto n. 12918 del 13 giugno 2025):
 https://www.regione.toscana.it/-/esami-di-idoneita
 
 Legge regionale 2 agosto 2023, n. 36 (tartufi):
@@ -77,7 +77,6 @@ Hai trovato un errore? Scrivi a quiztartufi@outlook.it
 
 ```
 Nuova grafica con scritte più grandi e meno pulsanti.
-Domande aggiornate all'elenco della Regione Toscana del 13 giugno 2025 (318 domande), con alcune risposte corrette.
 Se esci, la prova resta salvata e puoi riprenderla.
 Aggiunti i collegamenti alle fonti ufficiali e l'avviso che l'app non è ufficiale.
 ```

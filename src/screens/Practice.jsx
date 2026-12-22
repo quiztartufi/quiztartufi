@@ -102,7 +102,6 @@ export default function Practice({ source }) {
       <div className="practice">
         <Options question={question} chosen={chosen} reveal={answered} onChoose={choose} />
       </div>
-      {answered && question.note && <p className="question-note">{question.note}</p>}
     </Screen>
   );
 }
