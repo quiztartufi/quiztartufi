@@ -1180,7 +1180,7 @@
           "b": "tesserino di abilitazione alla cerca e raccolta dei tartufi e documento di identità",
           "c": "tesserino di abilitazione alla cerca e raccolta dei tartufi e pagamento dell'importo annuale"
         },
-        "correctAnswer": "a" 
+        "correctAnswer": "c" 
       },
       "55": {
         "text": "Entro quale termine di tempo deve richiedere il tesserino chi ha superato l'esame di idoneità alla cerca e raccolta dei tartufi in base alla l.r. 36/2023?",
@@ -2641,7 +2641,7 @@
           "b": "dipende dal periodo dell'anno",
           "c": "si"
         },
-        "correctAnswer": "a"
+        "correctAnswer": "c"
       },
       "10": {
         "text": "I boschi governati a ceduo",

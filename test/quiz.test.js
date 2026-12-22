@@ -27,6 +27,11 @@ test('testi, ordine delle risposte e risposta giusta sono quelli di quizData.jso
   }
 });
 
+test('risposte allineate all’elenco della Regione del 13 giugno 2025', () => {
+  assert.equal(data.C.questions[54].correctAnswer, 'c'); // tesserino e pagamento annuale
+  assert.equal(data.SELV.questions[9].correctAnswer, 'c'); // ceduo e fustaia: sì
+});
+
 test('la prova ha 30 domande diverse e si passa con 26 giuste', () => {
   const exam = pickExam(all);
   assert.equal(new Set(exam.map((q) => q.n)).size, 30);
