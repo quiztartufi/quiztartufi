@@ -18,7 +18,7 @@ export default function Sources() {
       </section>
       <section>
         <h2>Fonti ufficiali</h2>
-        <p className="lead">Le domande si basano sull’elenco pubblicato dalla Regione Toscana. Le leggi citate sono queste.</p>
+        <p className="lead">Domande e risposte vengono dall’elenco pubblicato dalla Regione Toscana. Le leggi citate sono queste.</p>
         <div className="rows">
           {SOURCES.map((s) => (
             <SourceLink key={s.title} source={s} />

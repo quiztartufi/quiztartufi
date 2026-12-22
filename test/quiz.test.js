@@ -9,11 +9,11 @@ const data = JSON.parse(readFileSync(new URL('../src/data/quizData.json', import
 const sections = readSections(data);
 const all = sections.flatMap((s) => s.questions);
 
-test('ci sono tutte le 321 domande, divise per argomento', () => {
+test('ci sono tutte le 318 domande dell’elenco della Regione', () => {
   assert.deepEqual(sections.map((s) => [s.code, s.questions.length]), [
-    ['A', 40], ['B', 36], ['C', 87], ['D', 38], ['E', 40], ['F', 40], ['SELV', 40],
+    ['A', 38], ['B', 36], ['C', 86], ['D', 38], ['E', 40], ['SELV', 40], ['F', 40],
   ]);
-  assert.equal(new Set(all.map((q) => q.n)).size, 321);
+  assert.equal(new Set(all.map((q) => q.n)).size, 318);
 });
 
 test('testi, ordine delle risposte e risposta giusta sono quelli di quizData.json', () => {
@@ -27,9 +27,14 @@ test('testi, ordine delle risposte e risposta giusta sono quelli di quizData.jso
   }
 });
 
-test('risposte allineate all’elenco della Regione del 13 giugno 2025', () => {
-  assert.equal(data.C.questions[54].correctAnswer, 'c'); // tesserino e pagamento annuale
-  assert.equal(data.SELV.questions[9].correctAnswer, 'c'); // ceduo e fustaia: sì
+test('le risposte giuste sono quelle dell’Allegato C del decreto 12918/2025', () => {
+  const allegatoC = [
+    'CABCABABCBBACAABBCACBACACBBBABCACBBABCBAABCCBACAABBCACBABCBACCCBABBCCAABCAABBCAA',
+    'BAACAABCABABACBACCBBCBACCABABCBBACACCBCCACABCBBAACACAACBBABABBABACBCCCACCACACBBC',
+    'BCCAABBACCBACCCBACBCCACCBACBBAABCABCCBACBACACAABACABBACAABABAACABAACAABABACAABCB',
+    'CBABCBCABBABCCCBBCCBCCCACBCCBBBAACCBBCCBCBABCBCABBABCCCBBCCBCCCACBCCBBBAACCBBC',
+  ].join('');
+  assert.equal(all.map((q) => 'ABC'[q.correct]).join(''), allegatoC);
 });
 
 test('la prova ha 30 domande diverse e si passa con 26 giuste', () => {

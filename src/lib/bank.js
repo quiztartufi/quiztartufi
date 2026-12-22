@@ -1,7 +1,8 @@
 import data from '../data/quizData.json';
 import { readSections } from './quiz';
 
-// Domande e risposte sono quelle di quizData.json, controllate a mano una per una: qui non si modifica niente.
+// Domande e risposte sono in quizData.json, nello stesso ordine dell'elenco della Regione (decreto 12918/2025).
+// A parte gli errori di battitura, unica differenza voluta: Ecologia n. 36, dove l'elenco dice per errore "bianco pregiato" invece di "bianchetto".
 export const SECTIONS = readSections(data);
 export const ALL_QUESTIONS = SECTIONS.flatMap((s) => s.questions);
 
