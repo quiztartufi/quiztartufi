@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { countRight, formatTime, pickExam, pickPractice, score, search } from '../src/lib/quiz.js';
-import { SECTION_SOURCES, SOURCES } from '../src/data/sources.js';
+import { SOURCES } from '../src/data/sources.js';
 
 const data = JSON.parse(readFileSync(new URL('../src/data/questions.json', import.meta.url)));
 const all = data.sections.flatMap((s) => s.questions);
@@ -64,8 +64,7 @@ test('ricerca e tempo', () => {
   assert.equal(formatTime(-3), '0:00');
 });
 
-test('ogni argomento con norme ha una fonte ufficiale in https', () => {
-  for (const s of data.sections) assert.ok(SECTION_SOURCES[s.code], s.code);
+test('le fonti sono siti ufficiali in https', () => {
   const official = /^https:\/\/([\w-]+\.)*(regione\.toscana\.it|normattiva\.it|europa\.eu)\//;
   for (const s of SOURCES) assert.match(s.url, official);
 });

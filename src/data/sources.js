@@ -7,9 +7,6 @@ export const DECREE = {
   url: 'https://www.regione.toscana.it/-/esami-di-idoneita',
 };
 
-// Il documento con il testo di tutte le domande (Allegato B del decreto)
-export const QUESTIONS_PDF = 'https://www301.regione.toscana.it/bancadati/atti/Contenuto.xml?id=5471993&nomeFile=Decreto+n.12918+del+13-06-2025-+Allegato+B+';
-
 const LR36 = {
   title: 'Legge regionale 36/2023',
   detail: 'Cerca, raccolta e coltivazione del tartufo',
@@ -60,14 +57,3 @@ const LR39 = {
 };
 
 export const SOURCES = [DECREE, LR36, REG2R, L752, L283, CE852, CE178, LR59, LR39];
-
-// Le norme da cui dipendono le domande di ogni argomento
-export const SECTION_SOURCES = {
-  A: [L752],
-  B: [LR36, REG2R],
-  C: [LR36, REG2R, L752],
-  D: [L283, CE852, CE178],
-  E: [LR59],
-  F1: [LR39],
-  F2: [],
-};

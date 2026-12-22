@@ -48,13 +48,18 @@ export default function Home() {
       <main className="body">
         <div className="column home">
           <header className="hero">
-            <h1>
-              Quiz
-              <br />
-              Tartufi
-              <br />
-              Toscana
-            </h1>
+            <div className="hero-title">
+              <h1>
+                Quiz
+                <br />
+                Tartufi
+                <br />
+                Toscana
+              </h1>
+              <button type="button" onClick={() => nav.open('sources')}>
+                App non ufficiale
+              </button>
+            </div>
             <Truffle progress={countRight(ALL_QUESTIONS, results) / ALL_QUESTIONS.length} className="hero-truffle" />
           </header>
 
@@ -90,19 +95,11 @@ export default function Home() {
                 />
               )}
               <Row title="Cerca una domanda" detail="Scrivi una parola e leggi la risposta" onClick={() => nav.open('search')} />
-              <Row title="Fonti ufficiali e informazioni" detail="Leggi, documenti, privacy e contatti" onClick={() => nav.open('sources')} />
+              <Row title="Fonti ufficiali e informazioni" detail="App non legata alla Regione Toscana" onClick={() => nav.open('sources')} />
             </div>
           </section>
         </div>
       </main>
-      <div className="notice">
-        <p className="column">
-          <strong>App non ufficiale.</strong> Non rappresenta la Regione Toscana né altri enti pubblici.{' '}
-          <button type="button" onClick={() => nav.open('sources')}>
-            Fonti ufficiali
-          </button>
-        </p>
-      </div>
     </div>
   );
 }

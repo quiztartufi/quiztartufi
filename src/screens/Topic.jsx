@@ -1,5 +1,4 @@
-import { Button, Screen, SourceLink, TopBar, Truffle } from '../components/ui';
-import { SECTION_SOURCES } from '../data/sources';
+import { Button, Screen, TopBar, Truffle } from '../components/ui';
 import { getSection } from '../lib/bank';
 import { useNav } from '../lib/nav';
 import { PRACTICE_SIZE, countRight } from '../lib/quiz';
@@ -10,7 +9,6 @@ export default function Topic({ code }) {
   const { results } = useStore();
   const section = getSection(code);
   const right = countRight(section.questions, results);
-  const sources = SECTION_SOURCES[code];
 
   return (
     <Screen top={<TopBar />}>
@@ -27,16 +25,6 @@ export default function Topic({ code }) {
           Leggi domande e risposte
         </Button>
       </div>
-      {sources.length > 0 && (
-        <section>
-          <h2>Le norme di questo argomento</h2>
-          <div className="rows">
-            {sources.map((s) => (
-              <SourceLink key={s.title} source={s} />
-            ))}
-          </div>
-        </section>
-      )}
     </Screen>
   );
 }

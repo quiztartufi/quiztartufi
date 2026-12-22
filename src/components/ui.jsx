@@ -3,7 +3,6 @@ import mature from '../assets/truffle/mature.webp';
 import matureSmall from '../assets/truffle/mature-small.webp';
 import unripe from '../assets/truffle/unripe.webp';
 import unripeSmall from '../assets/truffle/unripe-small.webp';
-import { QUESTIONS_PDF } from '../data/sources';
 import { useNav } from '../lib/nav';
 
 // Struttura comune: barra in alto, contenuto che scorre, pulsanti fissi in basso.
@@ -121,27 +120,12 @@ export function Options({ question, chosen, reveal, onChoose }) {
   );
 }
 
-// Da dove viene la domanda: numero nel documento della Regione, con il collegamento
-export function QuestionSource({ question }) {
-  return (
-    <div className="question-source">
-      {question.note && <p className="question-note">{question.note}</p>}
-      <p>
-        Fonte: domanda {question.n} dell’elenco della Regione Toscana.{' '}
-        <a href={QUESTIONS_PDF} target="_blank" rel="noopener noreferrer">
-          Apri il documento
-        </a>
-      </p>
-    </div>
-  );
-}
-
 export function QuestionReview({ question, chosen }) {
   return (
     <article className="review">
       <h3>{question.text}</h3>
       <Options question={question} chosen={chosen} reveal />
-      <QuestionSource question={question} />
+      {question.note && <p className="question-note">{question.note}</p>}
     </article>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Options, QuestionSource, Screen, TopBar, Truffle } from '../components/ui';
+import { Button, Options, Screen, TopBar, Truffle } from '../components/ui';
 import { ALL_QUESTIONS, getSection } from '../lib/bank';
 import { useNav } from '../lib/nav';
 import { pickPractice } from '../lib/quiz';
@@ -97,7 +97,7 @@ export default function Practice({ source }) {
       <div className="practice">
         <Options question={question} chosen={chosen} reveal={answered} onChoose={choose} />
       </div>
-      {answered && <QuestionSource question={question} />}
+      {answered && question.note && <p className="question-note">{question.note}</p>}
     </Screen>
   );
 }
