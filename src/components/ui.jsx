@@ -1,209 +1,160 @@
-import { createContext, useContext, useEffect, useRef } from 'react';
-import { BookOpen, ChevronRight, House, Layers, X } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import mature from '../assets/truffle/mature.webp';
+import matureSmall from '../assets/truffle/mature-small.webp';
+import unripe from '../assets/truffle/unripe.webp';
+import unripeSmall from '../assets/truffle/unripe-small.webp';
+import { QUESTIONS_PDF } from '../data/sources';
+import { useNav } from '../lib/nav';
 
-// ---- Navigazione tra schermate ----
-export const NavContext = createContext(null);
-export const useNav = () => useContext(NavContext);
-
-// Una schermata può intercettare il tasto Indietro (es. chiedere conferma prima di uscire dal test)
-export function useBackInterceptor(handler) {
-  const nav = useNav();
-  const ref = useRef(handler);
+// Struttura comune: barra in alto, contenuto che scorre, pulsanti fissi in basso.
+// "scrollKey" riporta in cima quando cambia il contenuto (per esempio la domanda).
+export function Screen({ top, footer, footerClass = '', scrollKey, children }) {
+  const body = useRef(null);
   useEffect(() => {
-    ref.current = handler;
-  });
-  useEffect(() => nav.setBackInterceptor(() => ref.current()), [nav]);
-}
-
-// ---- Struttura di una schermata: intestazione, contenuto che scorre, barra in basso ----
-export function Screen({ header, footer, children, className = '' }) {
+    body.current?.scrollTo(0, 0);
+  }, [scrollKey]);
   return (
-    <div className="flex h-dvh flex-col">
-      {header}
-      <main className="flex-1 overflow-y-auto">
-        <div className={`mx-auto w-full max-w-xl px-4 pb-6 ${className}`}>{children}</div>
+    <div className="screen">
+      {top}
+      <main className="body" ref={body}>
+        <div className="column">{children}</div>
       </main>
-      {footer}
+      {footer && (
+        <div className={`footer ${footerClass}`}>
+          <div className="column">{footer}</div>
+        </div>
+      )}
     </div>
   );
 }
 
-export function FooterBar({ children }) {
+export function TopBar({ back = 'Indietro', onBack, center, right }) {
+  const nav = useNav();
   return (
-    <div className="border-t border-line bg-white">
-      <div className="mx-auto flex w-full max-w-xl gap-3 px-4 pt-3 pb-4">{children}</div>
-    </div>
+    <header className="topbar">
+      <div className="column">
+        <button type="button" className="topbar-back" onClick={onBack ?? nav.back}>
+          <svg viewBox="0 0 12 20" aria-hidden="true">
+            <path d="M10 2 2 10l8 8" />
+          </svg>
+          {back}
+        </button>
+        {center && <span className="topbar-center">{center}</span>}
+        {right && <span className="topbar-right">{right}</span>}
+      </div>
+    </header>
   );
 }
 
-export function TopBar({ children }) {
-  return <div className="mx-auto flex w-full max-w-xl items-center gap-2 px-4 pt-4">{children}</div>;
+export function Button({ secondary, className = '', ...props }) {
+  return <button type="button" className={`button ${secondary ? 'button-secondary' : ''} ${className}`} {...props} />;
 }
 
-// ---- Pulsanti (alti almeno 48 px, sempre con la scritta) ----
-export function PrimaryButton({ className = '', ...props }) {
+// La fetta di tartufo: chiara quando è acerba, scura quando è matura (progress va da 0 a 1)
+export function Truffle({ progress, small, className = '' }) {
   return (
-    <button
-      type="button"
-      className={`flex h-14 items-center justify-center gap-2 rounded-2xl bg-forest px-4 text-lg font-bold text-white active:bg-forest-dark disabled:opacity-40 ${className}`}
-      {...props}
-    />
-  );
-}
-
-export function SecondaryButton({ className = '', ...props }) {
-  return (
-    <button
-      type="button"
-      className={`flex h-14 items-center justify-center gap-2 rounded-2xl border-2 border-line-2 bg-white px-4 text-lg font-semibold text-ink active:bg-ground disabled:opacity-40 ${className}`}
-      {...props}
-    />
-  );
-}
-
-export function PillButton({ className = '', ...props }) {
-  return (
-    <button
-      type="button"
-      className={`flex h-12 items-center gap-1.5 rounded-full border border-line-2 bg-white pr-4 pl-3 text-base font-semibold text-ink active:bg-ground ${className}`}
-      {...props}
-    />
-  );
-}
-
-export function CloseButton({ label = 'Esci', onClick }) {
-  return (
-    <PillButton onClick={onClick}>
-      <X className="h-5 w-5" strokeWidth={2.4} aria-hidden="true" />
-      {label}
-    </PillButton>
-  );
-}
-
-// ---- Interruttore on/off ----
-export function Switch({ checked, onChange, label, dark = false }) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      onClick={() => onChange(!checked)}
-      className={`flex min-h-12 w-full items-center gap-3 text-left text-[17px] font-medium ${dark ? 'text-white' : 'text-ink'}`}
-    >
-      <span className="flex-1">{label}</span>
-      <span
-        className={`relative h-[30px] w-[52px] flex-none rounded-full transition-colors ${
-          checked ? (dark ? 'bg-white' : 'bg-forest') : dark ? 'bg-white/30' : 'bg-[#CFC9BE]'
-        }`}
-      >
-        <span
-          className={`absolute top-1 h-[22px] w-[22px] rounded-full transition-all ${checked ? 'left-[26px]' : 'left-1'} ${
-            checked && dark ? 'bg-forest' : 'bg-white'
-          }`}
-        />
-      </span>
-    </button>
-  );
-}
-
-// ---- Elementi delle liste ----
-export function SectionBadge({ section, size = 'md' }) {
-  const s = size === 'lg' ? 'h-14 w-14 text-2xl rounded-2xl' : 'h-10 w-10 text-[17px] rounded-xl';
-  return (
-    <span className={`flex flex-none items-center justify-center bg-truffle-soft font-bold text-truffle ${s}`} aria-hidden="true">
-      {section.badge}
+    <span className={`truffle ${className}`} aria-hidden="true">
+      <img src={small ? unripeSmall : unripe} alt="" />
+      <img src={small ? matureSmall : mature} alt="" style={{ opacity: progress }} />
     </span>
   );
 }
 
-export function ProgressBar({ value, max, className = 'h-2.5' }) {
-  const pct = max ? Math.round((value / max) * 100) : 0;
+export function Row({ title, detail, left, onClick }) {
   return (
-    <div className={`w-full rounded-full bg-[#DDD8CF] ${className}`}>
-      <div className={`rounded-full bg-forest transition-all duration-300 ${className}`} style={{ width: `${pct}%` }} />
-    </div>
-  );
-}
-
-export function ListRow({ onClick, left, title, subtitle, children, disabled }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      className="flex min-h-16 w-full items-center gap-3 border-b border-[#EEEAE3] px-4 py-2.5 text-left last:border-b-0 active:bg-ground disabled:active:bg-transparent"
-    >
+    <button type="button" className="row" onClick={onClick}>
       {left}
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="text-[17px] leading-snug font-semibold">{title}</span>
-        {subtitle && <span className="text-[15px] text-muted">{subtitle}</span>}
-        {children}
+      <span className="row-text">
+        <strong>{title}</strong>
+        {detail && <span>{detail}</span>}
       </span>
-      {!disabled && <ChevronRight className="h-5 w-5 flex-none text-muted" aria-hidden="true" />}
+      <svg className="row-arrow" viewBox="0 0 12 20" aria-hidden="true">
+        <path d="m2 2 8 8-8 8" />
+      </svg>
     </button>
   );
 }
 
-export function Card({ className = '', ...props }) {
-  return <div className={`rounded-2xl border border-line bg-white ${className}`} {...props} />;
-}
+const Check = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="m4 13 5.5 5.5L20 6.5" />
+  </svg>
+);
+const Cross = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M5 5l14 14M19 5 5 19" />
+  </svg>
+);
 
-// ---- Finestra di conferma con domande chiare ----
-export function ConfirmDialog({ title, text, confirmLabel, cancelLabel, onConfirm, onCancel }) {
+// Le tre risposte. Con "reveal" si vede quale è giusta e, se diversa, quella scelta.
+export function Options({ question, chosen, reveal, onChoose }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center" onClick={onCancel}>
-      <div
-        role="alertdialog"
-        aria-modal="true"
-        aria-labelledby="confirm-title"
-        className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <h2 id="confirm-title" className="text-[22px] leading-tight font-bold">
-          {title}
-        </h2>
-        <p className="mt-3 text-[17px] leading-relaxed text-ink-2">{text}</p>
-        <div className="mt-6 flex flex-col gap-3">
-          <PrimaryButton onClick={onCancel}>{cancelLabel}</PrimaryButton>
-          <SecondaryButton onClick={onConfirm}>{confirmLabel}</SecondaryButton>
-        </div>
-      </div>
+    <div className="options" role="group" aria-label="Risposte">
+      {question.options.map((text, i) => {
+        const right = reveal && i === question.correct;
+        const wrong = reveal && i === chosen && !right;
+        const state = right ? 'is-right' : wrong ? 'is-wrong' : reveal ? 'is-other' : i === chosen ? 'is-chosen' : '';
+        const content = (
+          <>
+            <span className="option-mark">
+              {(right || (!reveal && i === chosen)) && <Check />}
+              {wrong && <Cross />}
+            </span>
+            <span>
+              {right && <b className="option-label">Risposta giusta</b>}
+              {wrong && <b className="option-label">La tua risposta</b>}
+              {text}
+            </span>
+          </>
+        );
+        return reveal || !onChoose ? (
+          <div key={i} className={`option ${state}`}>
+            {content}
+          </div>
+        ) : (
+          <button key={i} type="button" className={`option ${state}`} aria-pressed={i === chosen} onClick={() => onChoose(i)}>
+            {content}
+          </button>
+        );
+      })}
     </div>
   );
 }
 
-// ---- Barra di navigazione in basso ----
-const TABS = [
-  { id: 'home', label: 'Esame', Icon: House },
-  { id: 'topics', label: 'Argomenti', Icon: Layers },
-  { id: 'study', label: 'Studio', Icon: BookOpen },
-];
-
-export function BottomNav({ tab, onChange }) {
+// Da dove viene la domanda: numero nel documento della Regione, con il collegamento
+export function QuestionSource({ question }) {
   return (
-    <nav className="border-t border-line bg-white" aria-label="Sezioni dell'app">
-      <div className="mx-auto grid w-full max-w-xl grid-cols-3 px-2 pt-1.5 pb-3">
-        {TABS.map(({ id, label, Icon: TabIcon }) => {
-          const Icon = TabIcon;
-          const active = tab === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              onClick={() => onChange(id)}
-              aria-current={active ? 'page' : undefined}
-              className={`flex min-h-14 flex-col items-center justify-center gap-1 text-sm ${
-                active ? 'font-bold text-forest-dark' : 'font-medium text-ink-2'
-              }`}
-            >
-              <span className={`flex h-8 w-16 items-center justify-center rounded-full ${active ? 'bg-forest-tint' : ''}`}>
-                <Icon className="h-[22px] w-[22px]" aria-hidden="true" />
-              </span>
-              {label}
-            </button>
-          );
-        })}
-      </div>
-    </nav>
+    <div className="question-source">
+      {question.note && <p className="question-note">{question.note}</p>}
+      <p>
+        Fonte: domanda {question.n} dell’elenco della Regione Toscana.{' '}
+        <a href={QUESTIONS_PDF} target="_blank" rel="noopener noreferrer">
+          Apri il documento
+        </a>
+      </p>
+    </div>
+  );
+}
+
+export function QuestionReview({ question, chosen }) {
+  return (
+    <article className="review">
+      <h3>{question.text}</h3>
+      <Options question={question} chosen={chosen} reveal />
+      <QuestionSource question={question} />
+    </article>
+  );
+}
+
+export function SourceLink({ source }) {
+  return (
+    <a className="row" href={source.url} target="_blank" rel="noopener noreferrer">
+      <span className="row-text">
+        <strong>{source.title}</strong>
+        <span>{source.detail}</span>
+        <span className="row-site">{source.site}</span>
+      </span>
+      <span className="row-open">Apri</span>
+    </a>
   );
 }

@@ -1,78 +1,71 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BottomNav, NavContext, Screen } from './components/ui';
+import { NavContext } from './lib/nav';
 import { onAndroidBack } from './lib/native';
 import Home from './screens/Home';
-import Topics from './screens/Topics';
-import Study from './screens/Study';
-import Quiz from './screens/Quiz';
-import Results from './screens/Results';
+import ExamStart from './screens/ExamStart';
+import Exam from './screens/Exam';
+import ExamResult from './screens/ExamResult';
 import Topic from './screens/Topic';
-import StudySession from './screens/StudySession';
+import Practice from './screens/Practice';
+import Read from './screens/Read';
+import Search from './screens/Search';
+import Sources from './screens/Sources';
 
-const TAB_SCREENS = { home: Home, topics: Topics, study: Study };
-const SCREENS = { quiz: Quiz, results: Results, topic: Topic, study: StudySession };
+const SCREENS = {
+  examStart: ExamStart,
+  exam: Exam,
+  examResult: ExamResult,
+  topic: Topic,
+  practice: Practice,
+  read: Read,
+  search: Search,
+  sources: Sources,
+};
 
+// Le schermate si aprono una sopra l'altra: "Indietro" (nell'app o sul telefono) torna sempre alla precedente.
 export default function App() {
-  const [tab, setTab] = useState('home');
-  const [stack, setStack] = useState([]); // schermate aperte sopra la scheda corrente
-  const interceptor = useRef(null);
+  const [stack, setStack] = useState([]);
   const nextKey = useRef(0);
-  const current = useRef({ tab, stack });
+  const depth = useRef(0);
 
   useEffect(() => {
-    current.current = { tab, stack };
-  }, [tab, stack]);
+    depth.current = stack.length;
+  }, [stack]);
 
   const nav = useMemo(
     () => ({
-      push: (name, props = {}) => setStack((s) => [...s, { name, props, key: ++nextKey.current }]),
-      pop: () => setStack((s) => s.slice(0, -1)),
+      open: (name, props = {}) => setStack((s) => [...s, { name, props, key: ++nextKey.current }]),
       replace: (name, props = {}) => setStack((s) => [...s.slice(0, -1), { name, props, key: ++nextKey.current }]),
-      setTab: (t) => {
-        setStack([]);
-        setTab(t);
-      },
-      setBackInterceptor: (fn) => {
-        interceptor.current = fn;
-        return () => {
-          if (interceptor.current === fn) interceptor.current = null;
-        };
-      },
+      back: () => setStack((s) => s.slice(0, -1)),
+      home: () => setStack([]),
     }),
     [],
   );
 
-  // Tasto Indietro di Android
   useEffect(
     () =>
       onAndroidBack(() => {
-        if (interceptor.current?.()) return true;
-        const { tab: t, stack: s } = current.current;
-        if (s.length) {
-          nav.pop();
-          return true;
-        }
-        if (t !== 'home') {
-          nav.setTab('home');
-          return true;
-        }
-        return false;
+        if (!depth.current) return false;
+        nav.back();
+        return true;
       }),
     [nav],
   );
 
-  const TabScreen = TAB_SCREENS[tab];
-  const top = stack[stack.length - 1];
-  const TopScreen = top && SCREENS[top.name];
-
   return (
     <NavContext.Provider value={nav}>
-      <div hidden={!!top}>
-        <Screen key={tab} footer={<BottomNav tab={tab} onChange={nav.setTab} />}>
-          <TabScreen />
-        </Screen>
+      <div hidden={stack.length > 0}>
+        <Home />
       </div>
-      {TopScreen && <TopScreen key={top.key} {...top.props} />}
+      {stack.map(({ name, props, key }, i) => {
+        const Current = SCREENS[name];
+        // la schermata sotto resta pronta, così tornando indietro si ritrova il punto in cui si era
+        return (
+          <div key={key} hidden={i < stack.length - 1}>
+            <Current {...props} />
+          </div>
+        );
+      })}
     </NavContext.Provider>
   );
 }

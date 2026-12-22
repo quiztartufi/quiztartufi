@@ -1,12 +1,11 @@
 import { useSyncExternalStore } from 'react';
 
-// Tutto quello che l'app ricorda, salvato sul telefono (nessun dato esce dal dispositivo)
-const KEY = 'quiztartufi.v1';
+// Tutto quello che l'app ricorda, salvato solo sul telefono
+const KEY = 'quiztartufi.v3';
 const DEFAULTS = {
-  timer: false, // cronometro della simulazione
-  showAnswers: false, // in Studio: mostra subito le risposte
-  results: {}, // ultimo esito per domanda: { "A-1": true | false }
-  history: [], // simulazioni d'esame: { at, errors, passed }
+  results: {}, // ultima risposta per numero di domanda: { 12: true }
+  exam: null, // prova in corso: { numbers, answers, index, left } (left = secondi rimasti, null senza tempo)
+  lastExam: null, // { at, correct, passed }
   reviewAskedAt: 0, // ultima volta che è stata chiesta la recensione
 };
 
@@ -21,9 +20,7 @@ function load() {
 let state = load();
 const listeners = new Set();
 
-export function getState() {
-  return state;
-}
+export const getState = () => state;
 
 export function update(fn) {
   state = { ...state, ...fn(state) };
@@ -40,40 +37,21 @@ const subscribe = (l) => {
   return () => listeners.delete(l);
 };
 
-export function useStore() {
-  return useSyncExternalStore(subscribe, getState, getState);
-}
+export const useStore = () => useSyncExternalStore(subscribe, getState);
 
-export function recordAnswers(questions, answers) {
-  update((s) => {
-    const results = { ...s.results };
-    for (const q of questions) {
-      if (answers[q.id]) results[q.id] = answers[q.id] === q.correct;
-    }
-    return { results };
-  });
-}
+export const recordAnswer = (n, right) => update((s) => ({ results: { ...s.results, [n]: right } }));
 
-export function markQuestion(id, known) {
-  update((s) => ({ results: { ...s.results, [id]: known } }));
-}
+export const startExam = (questions, left) =>
+  update(() => ({ exam: { numbers: questions.map((q) => q.n), answers: {}, index: 0, left } }));
 
-export function addExamToHistory(score) {
+export const updateExam = (fn) => update((s) => (s.exam ? { exam: { ...s.exam, ...fn(s.exam) } } : {}));
+
+export const finishExam = (questions, answers, result) =>
   update((s) => ({
-    history: [{ at: Date.now(), errors: score.errors, passed: score.passed }, ...s.history].slice(0, 20),
+    exam: null,
+    lastExam: { at: Date.now(), correct: result.correct, passed: result.passed },
+    results: {
+      ...s.results,
+      ...Object.fromEntries(questions.filter((q) => q.n in answers).map((q) => [q.n, answers[q.n] === q.correct])),
+    },
   }));
-}
-
-export const wrongIds = (s) => Object.keys(s.results).filter((id) => s.results[id] === false);
-
-export function sectionProgress(s, section) {
-  let right = 0;
-  let seen = 0;
-  for (const q of section.questions) {
-    if (q.id in s.results) {
-      seen++;
-      if (s.results[q.id]) right++;
-    }
-  }
-  return { right, seen, total: section.questions.length };
-}
