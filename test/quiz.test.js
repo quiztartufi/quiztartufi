@@ -31,6 +31,13 @@ test('risposte dell’Allegato C a campione, comprese quelle corrette in questa 
   assert.equal(byN(318).correct, 2);
 });
 
+test('domanda 36: marzuolo e bianchetto sono lo stesso tartufo (nel decreto c’è scritto per errore bianco pregiato)', () => {
+  const q = byN(36);
+  assert.match(q.text, /bianchetto \(Tuber albidum Pico\)/);
+  assert.match(q.options[q.correct], /stesso tartufo/);
+  assert.equal(q.options.filter((o) => /stesso tartufo/.test(o)).length, 1);
+});
+
 test('la prova ha 30 domande diverse e si passa con 26 giuste', () => {
   const exam = pickExam(all);
   assert.equal(new Set(exam.map((q) => q.n)).size, 30);
