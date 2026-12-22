@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Button, Options, Screen, TopBar, Truffle } from '../components/ui';
 import { ALL_QUESTIONS, getSection } from '../lib/bank';
+import { askForReviewSoon } from '../lib/native';
 import { useNav } from '../lib/nav';
 import { pickPractice } from '../lib/quiz';
+import { isGoodPractice } from '../lib/review';
 import { getState, recordAnswer } from '../lib/store';
 
 // source: codice dell'argomento, oppure "wrong" per ripassare le domande sbagliate
@@ -25,6 +27,9 @@ export default function Practice({ source }) {
   useEffect(() => {
     if (answered) document.querySelector('.practice .is-right')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [answered]);
+
+  const wentWell = !question && isGoodPractice(right, questions.length);
+  useEffect(() => (wentWell ? askForReviewSoon('practice') : undefined), [wentWell]);
 
   if (!question) {
     const more = pick(source);

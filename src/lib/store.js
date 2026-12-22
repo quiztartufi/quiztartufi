@@ -6,6 +6,7 @@ const DEFAULTS = {
   results: {}, // ultima risposta per numero di domanda: { 12: true }
   exam: null, // prova in corso: { numbers, answers, index, left } (left = secondi rimasti, null senza tempo)
   lastExam: null, // { at, correct, passed }
+  secondsUsed: 0, // tempo passato con l'app aperta: serve solo a scegliere quando chiedere la recensione
   reviewAskedAt: 0, // ultima volta che è stata chiesta la recensione
 };
 

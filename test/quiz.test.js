@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { countRight, formatTime, pickExam, pickPractice, score, search } from '../src/lib/quiz.js';
+import { isGoodPractice, shouldAskForReview } from '../src/lib/review.js';
 import { SOURCES } from '../src/data/sources.js';
 
 const data = JSON.parse(readFileSync(new URL('../src/data/questions.json', import.meta.url)));
@@ -74,4 +75,20 @@ test('ricerca e tempo', () => {
 test('le fonti sono siti ufficiali in https', () => {
   const official = /^https:\/\/([\w-]+\.)*(regione\.toscana\.it|normattiva\.it|europa\.eu)\//;
   for (const s of SOURCES) assert.match(s.url, official);
+});
+
+test('la recensione si chiede nei momenti buoni e non più di una volta al mese', () => {
+  const now = Date.UTC(2026, 11, 22);
+  const day = 24 * 60 * 60 * 1000;
+  const ask = (moment, minutes, reviewAskedAt = 0) => shouldAskForReview(moment, { secondsUsed: minutes * 60, reviewAskedAt }, now);
+  assert.equal(ask('exam', 0), true);
+  assert.equal(ask('practice', 4), false);
+  assert.equal(ask('practice', 5), true);
+  assert.equal(ask('home', 19), false);
+  assert.equal(ask('home', 20), true);
+  assert.equal(ask('exam', 60, now - 29 * day), false);
+  assert.equal(ask('exam', 60, now - 31 * day), true);
+  assert.equal(isGoodPractice(8, 10), true);
+  assert.equal(isGoodPractice(7, 10), false);
+  assert.equal(isGoodPractice(2, 2), false);
 });

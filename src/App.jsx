@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { NavContext } from './lib/nav';
-import { onAndroidBack } from './lib/native';
+import { askForReviewSoon, onAndroidBack } from './lib/native';
+import { update } from './lib/store';
 import Home from './screens/Home';
 import ExamStart from './screens/ExamStart';
 import Exam from './screens/Exam';
@@ -21,6 +22,9 @@ const SCREENS = {
   search: Search,
   sources: Sources,
 };
+
+const TICK_SECONDS = 15;
+const STUDY_SCREENS = ['topic', 'practice', 'search']; // tornando da qui si è studiato con calma; da una prova no
 
 // Le schermate si aprono una sopra l'altra: "Indietro" (nell'app o sul telefono) torna sempre alla precedente.
 export default function App() {
@@ -51,6 +55,22 @@ export default function App() {
       }),
     [nav],
   );
+
+  // Conta il tempo solo mentre l'app è davanti agli occhi
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (document.visibilityState === 'visible') update((s) => ({ secondsUsed: s.secondsUsed + TICK_SECONDS }));
+    }, TICK_SECONDS * 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const opened = stack[0]?.name;
+  const cameFrom = useRef(null);
+  useEffect(() => {
+    const previous = cameFrom.current;
+    cameFrom.current = opened;
+    return !opened && STUDY_SCREENS.includes(previous) ? askForReviewSoon('home') : undefined;
+  }, [opened]);
 
   return (
     <NavContext.Provider value={nav}>

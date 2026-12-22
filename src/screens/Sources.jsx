@@ -1,6 +1,5 @@
-import { Row, Screen, SourceLink, TopBar } from '../components/ui';
+import { Screen, SourceLink, TopBar } from '../components/ui';
 import { SOURCES } from '../data/sources';
-import { openStorePage } from '../lib/native';
 
 const EMAIL = 'quiztartufi@outlook.it';
 const PRIVACY = 'https://quiztartufi.github.io/quiztartufi/privacy-policy';
@@ -40,9 +39,6 @@ export default function Sources() {
         <p>
           Hai trovato un errore? Scrivi a <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </p>
-        <div className="rows">
-          <Row title="Lascia una recensione" detail="Si apre il Play Store" onClick={openStorePage} />
-        </div>
       </section>
     </Screen>
   );

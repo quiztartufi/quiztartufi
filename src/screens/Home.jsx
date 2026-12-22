@@ -1,5 +1,6 @@
 import { Button, Row, Truffle } from '../components/ui';
 import { ALL_QUESTIONS, SECTIONS, getQuestions } from '../lib/bank';
+import { openStorePage } from '../lib/native';
 import { useNav } from '../lib/nav';
 import { EXAM_MINUTES, EXAM_MIN_CORRECT, EXAM_SIZE, countRight, formatTime } from '../lib/quiz';
 import { useStore } from '../lib/store';
@@ -95,6 +96,7 @@ export default function Home() {
                 />
               )}
               <Row title="Cerca una domanda" detail="Scrivi una parola e leggi la risposta" onClick={() => nav.open('search')} />
+              <Row title="Lascia una recensione" detail="Si apre il Play Store" onClick={openStorePage} />
               <Row title="Fonti ufficiali e informazioni" detail="App non legata alla Regione Toscana" onClick={() => nav.open('sources')} />
             </div>
           </section>

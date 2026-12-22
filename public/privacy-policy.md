@@ -8,7 +8,7 @@ L'app non raccoglie dati personali, non chiede di registrarsi, non contiene pubb
 
 ## Quali dati restano sul telefono
 
-L'app ricorda le risposte che hai dato, la prova in corso e l'esito dell'ultima prova. Questi dati sono salvati solo nella memoria del telefono e non vengono inviati a noi né ad altri.
+L'app ricorda le risposte che hai dato, la prova in corso, l'esito dell'ultima prova e per quanto tempo l'hai usata, per scegliere quando proporti di lasciare una recensione. Questi dati sono salvati solo nella memoria del telefono e non vengono inviati a noi né ad altri.
 
 Per cancellarli basta disinstallare l'app, oppure cancellarne i dati dalle impostazioni di Android. Se sul telefono è attivo il backup di Android, una copia può essere conservata nel tuo account Google, secondo le regole di Google.
 
@@ -19,7 +19,7 @@ L'app non usa la posizione, i contatti, la fotocamera, il microfono o i file del
 ## Collegamenti e servizi di altri
 
 - I collegamenti alle fonti ufficiali (Regione Toscana, Normattiva, EUR-Lex) si aprono nel browser. Su quei siti valgono le loro informative.
-- Dopo una prova superata può comparire la finestra di Google Play per lasciare una recensione. È gestita da Google, secondo la sua [informativa](https://policies.google.com/privacy).
+- Ogni tanto, per esempio dopo una prova superata, può comparire la finestra di Google Play per lasciare una recensione. È gestita da Google, secondo la sua [informativa](https://policies.google.com/privacy).
 
 ## Se ci scrivi
 

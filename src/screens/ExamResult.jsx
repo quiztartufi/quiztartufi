@@ -1,18 +1,14 @@
 import { useEffect } from 'react';
 import { Button, QuestionReview, Screen, Truffle } from '../components/ui';
 import { useNav } from '../lib/nav';
-import { maybeAskForReview } from '../lib/native';
+import { askForReviewSoon } from '../lib/native';
 import { EXAM_MIN_CORRECT } from '../lib/quiz';
 
 export default function ExamResult({ result, answers, expired }) {
   const nav = useNav();
   const { correct, total, wrong, passed } = result;
 
-  useEffect(() => {
-    if (!passed) return undefined;
-    const id = setTimeout(maybeAskForReview, 2500);
-    return () => clearTimeout(id);
-  }, [passed]);
+  useEffect(() => (passed ? askForReviewSoon('exam') : undefined), [passed]);
 
   return (
     <Screen
